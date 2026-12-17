@@ -1,4 +1,4 @@
-// Pure Daily Site Report builder for Prairie Site (Scene 3). No Forge imports, so it is unit-testable
+// Pure Daily Site Report builder for SiteReady (Scene 3). No Forge imports, so it is unit-testable
 // and reusable by the Confluence seed script.
 import { evaluateWorkPackage, isDone, kindOf, normalizeIssue } from './readiness.js';
 
@@ -203,7 +203,7 @@ export function reportAdf(report, { siteUrl, macro } = {}) {
       attrs: { panelType: 'info' },
       content: [
         para(
-          txt('Snapshot of Jira project ' + report.projectKey + (report.jobName ? ' (' + report.jobName + ')' : '') + ' taken ' + report.date + ' at ' + report.time + ' Mountain Time by Prairie Site. '),
+          txt('Snapshot of Jira project ' + report.projectKey + (report.jobName ? ' (' + report.jobName + ')' : '') + ' taken ' + report.date + ' at ' + report.time + ' Mountain Time by SiteReady. '),
           txt(macro ? 'The Live report section at the bottom refreshes on every view.' : 'Click Draft today’s report in Jira again to refresh it.'),
         ),
       ],

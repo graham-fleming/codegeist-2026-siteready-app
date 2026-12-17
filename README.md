@@ -1,4 +1,4 @@
-# Prairie Site
+# SiteReady
 
 **A field-ops assistant for commercial construction, built on Atlassian Forge and Rovo.**
 It keeps a crew from starting work that isn't ready, shows what a slip does to everything downstream, turns safety incidents into a standard checklist, and drafts the daily site report in Confluence.
@@ -16,15 +16,15 @@ On a commercial job site, a superintendent has to answer the same questions ever
 - **Are safety incidents being handled the same way every time?**
 - **What goes in today's site report?** Someone rebuilds it by hand from the board.
 
-Many construction teams already run their jobs in Jira and write reports in Confluence. Prairie Site adds these checks inside those tools, using the issues and links the team already keeps.
+Many construction teams already run their jobs in Jira and write reports in Confluence. SiteReady adds these checks inside those tools, using the issues and links the team already keeps.
 
 ## What it does
 
-Prairie Site is one Forge app installed on **Jira and Confluence**, plus a **Rovo agent**. The demo job is the fictional *Riverbend Clinic Addition* for *Prairie Build Co.* (Jira project `PBC`, Confluence space `PBC`).
+SiteReady is one Forge app installed on **Jira and Confluence**, plus a **Rovo agent**. The demo job is the fictional *Riverbend Clinic Addition* for *Peakstone Build Co.* (Jira project `PBC`, Confluence space `PBC`).
 
 ### 1. Readiness Check (Jira issue panel)
 
-Open any work package, for example **Framing (PBC-3)**, and the **Prairie Site** panel shows whether it is **Ready**, **Blocked**, or **Completed**, with each prerequisite listed:
+Open any work package, for example **Framing (PBC-3)**, and the **SiteReady** panel shows whether it is **Ready**, **Blocked**, or **Completed**, with each prerequisite listed:
 
 - Site-wide permits and inspections (for example *Building permit*) apply to every work package.
 - Permits and inspections named after a stage belong to that stage. A stage's own inspection comes *after* the work, so it doesn't block the start.
@@ -61,9 +61,9 @@ The panel shows progress (for example *0/4 created* or *Checklist ready*). Click
 
 Report dates use the site's Mountain Time calendar day (America/Edmonton).
 
-### 5. Prairie Site Rovo Agent
+### 5. SiteReady Rovo Agent
 
-In Rovo chat, choose the **Prairie Site** agent. It answers from live Jira data through four actions and never changes issues itself:
+In Rovo chat, choose the **SiteReady** agent. It answers from live Jira data through four actions and never changes issues itself:
 
 | Conversation starter | Action | What it returns |
 | --- | --- | --- |
@@ -75,11 +75,11 @@ In Rovo chat, choose the **Prairie Site** agent. It answers from live Jira data 
 ## Architecture
 
 ```
-Jira issue view ──► jira:issuePanel "Prairie Site"  ─┐
+Jira issue view ──► jira:issuePanel "SiteReady"  ─┐
                                                      ├─► resolver (src/resolvers) ──► Jira REST / Confluence REST
 Confluence page ──► macro "Daily site report"      ─┘        │
                                                              │  pure logic: readiness.js, schedule.js,
-Rovo chat ──► rovo:agent "Prairie Site" ──► 4 actions ────────┘             safety.js, report.js, rovoCore.js
+Rovo chat ──► rovo:agent "SiteReady" ──► 4 actions ────────┘             safety.js, report.js, rovoCore.js
 ```
 
 | Path | Purpose |
@@ -106,13 +106,13 @@ Writes try `asUser()` first and fall back to `asApp()` only on 401/403, so chang
 
 Use the **installation link** from the Devpost submission. You must be a site admin.
 
-1. Open the installation link, pick your site, and install Prairie Site on **Jira**.
+1. Open the installation link, pick your site, and install SiteReady on **Jira**.
 2. Install it again on **Confluence** on the same site (the daily report writes Confluence pages).
-3. For the Rovo agent, the site needs Rovo (for example a Forge demo site with Rovo). Open Rovo chat and pick **Prairie Site** under agents.
+3. For the Rovo agent, the site needs Rovo (for example a Forge demo site with Rovo). Open Rovo chat and pick **SiteReady** under agents.
 
 ### Set up the demo data
 
-Prairie Site works on any team-managed Jira project. To reproduce the demo, create a project with key **PBC** and these Tasks:
+SiteReady works on any team-managed Jira project. To reproduce the demo, create a project with key **PBC** and these Tasks:
 
 | Key (demo) | Summary | Labels | Status | Due | Links |
 | --- | --- | --- | --- | --- | --- |
@@ -137,15 +137,15 @@ Then create a Confluence space with key **PBC**.
 3. Open **PBC-10 Concrete pour**: choose **+2 days**, **Preview shift** (Framing and Roofing each move 2 days), then **Confirm shift**. Check the comment on PBC-10.
 4. Open **PBC-11**: **Create safety checklist**. Click again: no duplicates.
 5. On any PBC issue, click **Draft today's report** and open the linked Confluence page. The live macro is at the bottom.
-6. In Rovo chat with the **Prairie Site** agent, try the four conversation starters above.
+6. In Rovo chat with the **SiteReady** agent, try the four conversation starters above.
 
 ## Local development
 
 Requirements: Node.js 20+, the [Forge CLI](https://developer.atlassian.com/platform/forge/getting-started/), and an Atlassian site with Jira and Confluence.
 
 ```bash
-git clone https://github.com/graham-fleming/prairie-site.git
-cd prairie-site
+git clone https://github.com/graham-fleming/codegeist-2026-prairie-app.git
+cd codegeist-2026-prairie-app
 npm install
 npm test            # 44 unit tests
 npm run lint        # ESLint
@@ -163,7 +163,7 @@ The `app.id` in `manifest.yml` belongs to the original app; a fork must register
 
 ## Limitations
 
-Prairie Site is a hackathon demo for one job. It is not a safety, permit, or compliance system of record. Readiness rules rely on labels, summaries, and `Blocks` links.
+SiteReady is a hackathon demo for one job. It is not a safety, permit, or compliance system of record. Readiness rules rely on labels, summaries, and `Blocks` links.
 
 ## License
 

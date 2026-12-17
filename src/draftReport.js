@@ -1,4 +1,4 @@
-// Shared "Draft today's report" logic for Prairie Site (Scene 3).
+// Shared "Draft today's report" logic for SiteReady (Scene 3).
 // Used by the Jira panel button (resolvers/index.js) and the Rovo draft-daily-site-report action (rovo.js),
 // so both create or refresh the same dated Confluence page. IO is injected, so it is unit-testable.
 import { route } from '@forge/api';
@@ -7,7 +7,7 @@ import { buildReport, macroExtension, reportAdf } from './report.js';
 export class FriendlyError extends Error {}
 
 export const CONFLUENCE_UNREACHABLE =
-  'Confluence isn’t reachable for Prairie Site yet. Install the app on Confluence for this site, then try again.';
+  'Confluence isn’t reachable for SiteReady yet. Install the app on Confluence for this site, then try again.';
 
 export const safeSiteUrl = (u) => (typeof u === 'string' && /^https:\/\/[a-z0-9-]+\.atlassian\.net\/?$/i.test(u) ? u.replace(/\/$/, '') : null);
 
@@ -40,7 +40,7 @@ export async function draftReportPage({ projectKey, issues, siteUrl, environment
         title: report.title,
         spaceId: space.id,
         body,
-        version: { number: (existing.version?.number || 1) + 1, message: 'Refreshed by Prairie Site' },
+        version: { number: (existing.version?.number || 1) + 1, message: 'Refreshed by SiteReady' },
       });
     } else {
       page = await confluenceJson('POST', route`/wiki/api/v2/pages`, {
@@ -64,6 +64,6 @@ export async function draftReportPage({ projectKey, issues, siteUrl, environment
     };
   } catch (err) {
     console.error(err);
-    return { error: err instanceof FriendlyError ? err.message : 'Prairie Site could not draft today’s report. Try again.' };
+    return { error: err instanceof FriendlyError ? err.message : 'SiteReady could not draft today’s report. Try again.' };
   }
 }

@@ -1,4 +1,4 @@
-// Pure safety-checklist helpers for Prairie Site (Scene 4). No Forge imports.
+// Pure safety-checklist helpers for SiteReady (Scene 4). No Forge imports.
 
 export const SAFETY_CHECKLIST = [
   'Make the area safe',

@@ -1,4 +1,4 @@
-// Rovo action handlers for the Prairie Site agent (Stage 4).
+// Rovo action handlers for the SiteReady agent (Stage 4).
 // Reads run as the app (installed on Jira and Confluence of the same site). The report draft writes to Confluence
 // as the signed-in user when possible, falling back to the app, same as the Jira "Draft today's report" button.
 import api, { getAppContext, route } from '@forge/api';
@@ -36,7 +36,7 @@ async function loadProject(projectKey) {
 const fail = (name, err, projectKey) => {
   console.error(`Rovo ${name} failed:`, err);
   if (err instanceof FriendlyError) return { error: err.message, projectKey };
-  return { error: `Prairie Site could not read Jira project ${projectKey}. Make sure the app is installed on Jira for this site.`, projectKey };
+  return { error: `SiteReady could not read Jira project ${projectKey}. Make sure the app is installed on Jira for this site.`, projectKey };
 };
 
 function inputDays(payload) {

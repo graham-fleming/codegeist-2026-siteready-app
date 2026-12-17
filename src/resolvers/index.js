@@ -72,7 +72,7 @@ resolver.define('getReadiness', async (req) => {
     return buildPanel(await loadContext(req), req.payload?.days);
   } catch (err) {
     console.error(err);
-    return { error: 'Prairie Site could not read this project. Try refreshing.' };
+    return { error: 'SiteReady could not read this project. Try refreshing.' };
   }
 });
 
@@ -152,7 +152,7 @@ resolver.define('confirmShift', async (req) => {
     };
   } catch (err) {
     console.error(err);
-    return { error: 'Prairie Site could not shift the downstream dates. Nothing else was changed; try again.' };
+    return { error: 'SiteReady could not shift the downstream dates. Nothing else was changed; try again.' };
   }
 });
 
@@ -191,7 +191,7 @@ resolver.define('createSafetyChecklist', async (req) => {
     return { ...fresh, checklistResult: { created, failures, alreadyReady: state.missing.length === 0 } };
   } catch (err) {
     console.error(err);
-    return { error: 'Prairie Site could not create the safety checklist. Try again.' };
+    return { error: 'SiteReady could not create the safety checklist. Try again.' };
   }
 });
 
@@ -207,7 +207,7 @@ resolver.define('getSiteReport', async (req) => {
     return { report: buildReport(issues, { projectKey, now: new Date() }) };
   } catch (err) {
     console.error(err);
-    return { projectKey, error: `Prairie Site could not read Jira project ${projectKey}. Make sure the app is installed on Jira for this site.` };
+    return { projectKey, error: `SiteReady could not read Jira project ${projectKey}. Make sure the app is installed on Jira for this site.` };
   }
 });
 
@@ -244,7 +244,7 @@ resolver.define('draftDailyReport', async (req) => {
     return { draftResult };
   } catch (err) {
     console.error(err);
-    return { draftResult: { error: 'Prairie Site could not draft today’s report. Try again.' } };
+    return { draftResult: { error: 'SiteReady could not draft today’s report. Try again.' } };
   }
 });
 

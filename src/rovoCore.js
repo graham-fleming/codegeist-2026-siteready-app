@@ -1,4 +1,4 @@
-// Pure helpers for the Prairie Site Rovo agent (Stage 4): input normalization and response shaping.
+// Pure helpers for the SiteReady Rovo agent (Stage 4): input normalization and response shaping.
 // No Forge imports, so it is unit-testable. Business rules stay in readiness.js, schedule.js, safety.js, report.js.
 import { evaluateReadiness, isDone, kindOf, normalizeIssue } from './readiness.js';
 import { DEFAULT_SLIP_DAYS, SLIP_OPTIONS, planShift } from './schedule.js';
@@ -181,7 +181,7 @@ export function shiftPreviewAnswer(issues, inputs, shift) {
   return {
     previewOnly: true,
     changed: false,
-    note: 'Preview only. No Jira dates were changed. To apply it, open ' + current.key + ' in Jira and use Confirm shift in the Prairie Site panel.',
+    note: 'Preview only. No Jira dates were changed. To apply it, open ' + current.key + ' in Jira and use Confirm shift in the SiteReady panel.',
     sourceKey: plan.sourceKey,
     sourceSummary: plan.sourceSummary,
     days: plan.days,

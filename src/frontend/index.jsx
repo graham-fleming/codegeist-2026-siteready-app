@@ -69,7 +69,7 @@ const WorkPackage = ({ r, siteUrl }) => {
         <SectionMessage appearance={r.readiness === 'ready' ? 'confirmation' : 'info'} title="Work package completed">
           <Text>
             {r.readiness === 'ready'
-              ? 'All prerequisites were met. Shown as Ready for reference.'
+              ? 'All permits, inspections, and upstream work were cleared.'
               : 'Completed while some prerequisites were still open.'}
           </Text>
         </SectionMessage>
@@ -188,7 +188,7 @@ const ShiftSection = ({ shift, siteUrl, busy, onConfirm, result }) => {
       ) : null}
       <Stack space="space.050">
         <Text size="small" color="color.text.subtle">
-          If this slips, move everything it blocks (directly or further down the chain) by:
+          If this work slips, cascade due dates across all downstream tasks by:
         </Text>
         <ButtonGroup label="Slip days">
           {SLIP_OPTIONS.map((d) => (
@@ -291,7 +291,7 @@ const SafetySection = ({ safety, siteUrl, busy, onCreate, result }) => (
       ))}
     </Stack>
     {safety.ready ? (
-      <Text size="small" color="color.text.subtle">All four safety subtasks exist. Clicking again will not create duplicates.</Text>
+      <Text size="small" color="color.text.subtle">All four safety response steps are logged.</Text>
     ) : (
       <ButtonGroup label="Safety checklist">
         <Button appearance="primary" isDisabled={busy} onClick={onCreate}>
@@ -309,7 +309,7 @@ const DailyReportSection = ({ busy, onDraft, result }) => (
       <Lozenge appearance="new">Confluence</Lozenge>
     </Inline>
     <Text size="small" color="color.text.subtle">
-      Turns today’s board into a dated Confluence page in this project’s space. Clicking again refreshes the same page.
+      Publishes today’s live site status to Confluence — re-running refreshes today’s page instead of creating duplicates.
     </Text>
     {result && result.error ? (
       <SectionMessage appearance="warning" title="Report not drafted">
@@ -411,7 +411,7 @@ const App = () => {
   else if (r.view === 'related') main = <Related r={r} siteUrl={siteUrl} />;
   else if (r.view === 'job') main = <Job r={r} siteUrl={siteUrl} />;
   else if (!data.safety && !(data.shift && data.shift.available)) {
-    main = <Text>Prairie Site tracks readiness on work packages, permits, inspections and pours.</Text>;
+    main = <Text>SiteReady tracks readiness on work packages, permits, inspections and pours.</Text>;
   }
 
   return (

@@ -1,4 +1,4 @@
-// Pure schedule-shift helpers for Prairie Site (Scene 2: Shift downstream dates). No Forge imports.
+// Pure schedule-shift helpers for SiteReady (Scene 2: Shift downstream dates). No Forge imports.
 
 import { normalizeIssue } from './readiness.js';
 
@@ -107,7 +107,7 @@ export function shiftCommentText(sourceSummary, days, changes) {
       : `- ${c.summary} (${c.key}): no due date, left unchanged`
   );
   return [
-    `Prairie Site: downstream dates shifted +${days} day${days === 1 ? '' : 's'} because "${sourceSummary}" slipped (confirmed in the panel).`,
+    `SiteReady: downstream dates shifted +${days} day${days === 1 ? '' : 's'} because "${sourceSummary}" slipped (confirmed in the panel).`,
     ...lines,
   ].join('\n');
 }

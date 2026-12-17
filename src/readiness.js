@@ -1,4 +1,4 @@
-// Pure readiness evaluation for Prairie Site (Scene 1). No Forge imports, so it is unit-testable with node --test.
+// Pure readiness evaluation for SiteReady (Scene 1). No Forge imports, so it is unit-testable with node --test.
 
 const KIND_LABELS = [
   ['work-package', 'work-package'],
