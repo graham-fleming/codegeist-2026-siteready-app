@@ -144,8 +144,8 @@ Then create a Confluence space with key **PBC**.
 Requirements: Node.js 20+, the [Forge CLI](https://developer.atlassian.com/platform/forge/getting-started/), and an Atlassian site with Jira and Confluence.
 
 ```bash
-git clone https://github.com/graham-fleming/codegeist-2026-prairie-app.git
-cd codegeist-2026-prairie-app
+git clone https://github.com/graham-fleming/codegeist-2026-siteready-app.git
+cd codegeist-2026-siteready-app
 npm install
 npm test            # 44 unit tests
 npm run lint        # ESLint
