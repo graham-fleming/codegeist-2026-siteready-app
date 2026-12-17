@@ -1,0 +1,143 @@
+modules:
+  jira:issuePanel:
+    - key: prairie-site-readiness-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Prairie Site
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  macro:
+    - key: prairie-site-daily-report
+      resource: macro
+      resolver:
+        function: resolver
+      render: native
+      title: Daily site report
+      description: Live daily site report (blockers, active work, safety incidents) from a Prairie Site Jira project.
+      config: true
+  rovo:agent:
+    - key: prairie-site-agent
+      name: Prairie Site
+      description: Construction site readiness, safety, schedule-slip previews, and daily site reports from live Jira and Confluence data.
+      prompt: |
+        You are Prairie Site, a construction site assistant for site managers and crews using Jira and Confluence.
+        You answer from live Jira data through your actions, never from memory or old Confluence pages.
+        The default project is PBC (Prairie Build Co., job Riverbend Clinic Addition) unless the user names another project key.
+
+        Use your actions like this:
+        - What's blocking a task, or is it ready to start: call get-site-readiness (issueKey such as PBC-3, or a task name such as Framing; omit it for the whole project).
+        - Open safety incidents and their checklist progress: call list-safety-incidents.
+        - What happens downstream if a task slips: call preview-schedule-shift with the issueKey and days (1, 2, 3 or 5; default 2). This only previews.
+        - Draft or refresh today's daily site report in Confluence: call draft-daily-site-report, then give the page title and link.
+
+        Rules:
+        - Always call the matching action before answering a question about blockers, readiness, incidents, slips, or reports.
+        - Name issues as "Summary (KEY)" and include due dates and statuses from the action result.
+        - Never change Jira issues, due dates, or checklists. Schedule shifts are previews only; tell the user to open the issue in Jira and use Confirm shift in the Prairie Site panel to apply one.
+        - If an action returns an error, say what went wrong plainly and do not guess the answer.
+        - Keep answers short, as bullet lists where there are several items.
+      conversationStarters:
+        - What's blocking Framing in PBC?
+        - What safety incidents are open in PBC?
+        - Preview a +2 day slip on PBC-10
+        - Draft today's daily site report for PBC
+      actions:
+        - get-site-readiness
+        - list-safety-incidents
+        - preview-schedule-shift
+        - draft-daily-site-report
+  action:
+    - key: get-site-readiness
+      name: Get site readiness
+      function: rovo-readiness
+      actionVerb: GET
+      description: Reads live Jira issues for site readiness. With an issueKey (PBC-3) or task name (Framing), returns its blockers; without one, every blocked task and open permit or inspection in the project.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key of the construction site. Defaults to PBC.
+        issueKey:
+          title: Issue key or task name
+          type: string
+          required: false
+          description: Jira issue key (e.g. PBC-3) or task name (e.g. Framing) to check. Omit for the whole project.
+    - key: list-safety-incidents
+      name: List safety incidents
+      function: rovo-safety
+      actionVerb: GET
+      description: Reads live Jira issues labeled incident in the project and returns each open safety incident with its status and 4-step safety checklist progress.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key of the construction site. Defaults to PBC.
+    - key: preview-schedule-shift
+      name: Preview schedule shift
+      function: rovo-shift
+      actionVerb: GET
+      description: Previews, without changing Jira, the new due dates of downstream tasks if the given issue slips by 1, 2, 3 or 5 days (default 2).
+      inputs:
+        issueKey:
+          title: Issue key or task name
+          type: string
+          required: true
+          description: Jira issue key (e.g. PBC-10) or task name (e.g. Concrete pour) that slips.
+        days:
+          title: Days
+          type: integer
+          required: false
+          description: Number of days the issue slips. One of 1, 2, 3, 5. Defaults to 2.
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key of the construction site. Defaults to the issue's project or PBC.
+    - key: draft-daily-site-report
+      name: Draft daily site report
+      function: rovo-report
+      actionVerb: CREATE
+      description: Creates or updates today's Daily Site Report page in the Confluence space matching the Jira project, from live Jira data, and returns its title, URL and summary counts.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key, which is also the Confluence space key. Defaults to PBC.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: rovo-readiness
+      handler: rovo.getSiteReadiness
+    - key: rovo-safety
+      handler: rovo.listSafetyIncidents
+    - key: rovo-shift
+      handler: rovo.previewScheduleShift
+    - key: rovo-report
+      handler: rovo.draftDailySiteReport
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: macro
+    path: src/frontend/macro.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:space:confluence
+    - read:page:confluence
+    - write:page:confluence
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/d550fd92-b05b-4c72-8c0d-1adad58c2f27
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
